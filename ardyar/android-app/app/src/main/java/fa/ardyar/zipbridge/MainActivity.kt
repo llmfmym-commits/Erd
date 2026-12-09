@@ -202,8 +202,7 @@ class MainActivity : Activity() {
             if (uris.isEmpty()) toast("فایلی انتخاب نشد.") else importUris(uris)
         } else if (requestCode == requestSaveZip) {
             val uri = data.data ?: return
-            val sourcePath = data.getStringExtra("ardyar_export_path") ?: return
-            val source = File(sourcePath)
+            val source = pendingSaveFile ?: return
             try {
                 contentResolver.openOutputStream(uri, "w")?.use { out ->
                     source.inputStream().use { input -> input.copyTo(out) }
@@ -214,6 +213,7 @@ class MainActivity : Activity() {
                 status("ذخیره ناموفق بود: ${e.message}", true)
             } finally {
                 source.delete()
+                pendingSaveFile = null
             }
         }
     }
