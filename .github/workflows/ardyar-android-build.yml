@@ -46,12 +46,15 @@ jobs:
           gradle-version: "8.9"
 
       - name: ساخت APK آزمایشی
-        run: gradle assembleDebug --stacktrace
+        run: |
+          gradle assembleDebug --stacktrace
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
 
       - name: بارگذاری APK
         uses: actions/upload-artifact@v4
         with:
           name: ARDYAR-ZIP-Bridge-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ardyar/android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
