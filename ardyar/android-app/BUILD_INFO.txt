@@ -3,3 +3,4 @@ Native Android source: Kotlin + Java
 Build target: Debug APK
 Entry point: MainActivity.kt
 ZIP utilities: ZipUtils.java
+Android SDK setup: android-actions/setup-android with platform-tools, Android 35, Build Tools 35.0.0
