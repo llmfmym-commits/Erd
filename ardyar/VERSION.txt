@@ -1,0 +1,5 @@
+ARDYAR UI Prototype
+Version: 0.1.0
+Build type: Offline-first standalone HTML prototype
+Language: Persian (RTL)
+Status: UI prototype; not a native APK or full game engine
