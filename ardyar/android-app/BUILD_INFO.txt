@@ -1,0 +1,5 @@
+ARDYAR ZIP Bridge v0.2.0
+Native Android source: Kotlin + Java
+Build target: Debug APK
+Entry point: MainActivity.kt
+ZIP utilities: ZipUtils.java
